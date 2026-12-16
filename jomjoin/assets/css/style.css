@@ -1,0 +1,149 @@
+/* ======================
+   Global Reset (Lab 02)
+====================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: "Arial", sans-serif;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+h3 {
+    background-color: #379de1;
+    color: #fff;
+    text-align: left;
+    padding: 8px;
+    border-radius: 4px;
+}
+a { color: #1e73d2; }
+
+/* ======================
+   Navigation
+====================== */
+.navbar {
+    position: fixed; top: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    z-index: 100;
+}
+.nav-container {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 24px; max-width: 1200px; margin: auto;
+}
+.brand { font-size: 1.5rem; color: #fff; text-decoration: none; font-weight: bold; }
+.nav-links { display: flex; list-style: none; }
+.nav-links li a {
+    color: #fff; text-decoration: none; padding: 10px 16px; transition: background 0.3s;
+}
+.nav-links li a:hover,
+.nav-links li a.active { background: #f4f4f4; color: #000; border-radius: 4px; }
+
+/* Hamburger Icon (Lab 03) */
+.menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+@media (max-width: 768px) {
+    .menu-icon { display: block; }
+    .nav-links {
+        position: absolute; top: 60px; left: 0;
+        background: rgba(0,0,0,0.9); width: 100%;
+        flex-direction: column; align-items: center; display: none;
+    }
+    .nav-links.active { display: flex; }
+    .nav-links li { margin: 10px 0; }
+}
+
+/* ======================
+   Hero Banner
+====================== */
+.hero {
+    /* if banner.jpg is missing, the blue gradient is shown instead */
+    background: url("../img/banner.jpg") no-repeat center center/cover,
+                linear-gradient(135deg, #1b6a8f, #379de1);
+    height: 80vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; color: white;
+    margin-top: 60px;           /* offset fixed navbar */
+}
+.hero-small { height: 190px; }
+.hero .overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.4); z-index: 1; }
+.hero-content { position: relative; z-index: 2; padding: 0 12px; }
+.hero .logo { width: 100px; border-radius: 10px; margin-bottom: 16px; }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 10px; }
+.hero p { font-size: clamp(1rem, 2vw, 1.2rem); }
+
+/* ======================
+   Main Section
+====================== */
+main { padding: 30px 10px; max-width: 1000px; width: 100%; margin: auto; flex: 1; }
+.intro { text-align: center; margin-bottom: 40px; }
+.intro h2 { font-size: 2rem; margin-bottom: 16px; }
+.intro .btn { margin: 10px 6px 0; }
+.listing { text-align: center; }
+.listing h3 { font-size: 1.6rem; margin-bottom: 20px; }
+
+/* Event cards (responsive grid) */
+.event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.event-card { border: 1px solid #ccc; border-radius: 8px; overflow: hidden; background: #f9f9f9; }
+.event-card:hover { background-color: #C8B4BA; }
+.event-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.event-card h4 { padding: 10px; }
+.empty-note { color: #777; padding: 20px; }
+
+/* ======================
+   Forms
+====================== */
+.form-card {
+    max-width: 480px; margin: 0 auto; background: #f9f9f9;
+    border: 1px solid #ddd; border-radius: 8px; padding: 24px;
+}
+.form-card h2 { text-align: center; margin-bottom: 16px; }
+.form-card .field { margin-bottom: 14px; }
+.form-card label { display: block; font-weight: bold; margin-bottom: 4px; font-size: 0.9rem; }
+.form-card input:not([type=radio]):not([type=hidden]):not([type=checkbox]),
+.form-card select {
+    width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; background: #fff;
+}
+.form-card input[readonly] { background: #eee; color: #666; }
+.form-card fieldset { border: 1px solid #ccc; border-radius: 4px; padding: 8px 12px; margin-bottom: 14px; }
+.form-card fieldset label { display: inline-block; margin-right: 14px; font-weight: normal; }
+.form-card .hint { font-size: 0.8rem; color: #777; margin-top: 3px; }
+.form-card .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.form-links { text-align: center; margin-top: 14px; font-size: 0.9rem; line-height: 1.8; }
+#output { margin-top: 10px; font-size: 0.9rem; }
+
+.btn {
+    display: inline-block; padding: 10px 18px; background: #1e73d2; color: #fff;
+    border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 0.95rem;
+}
+.btn:hover { background: #155ca8; }
+.btn-secondary { background: #6c757d; }
+.btn-secondary:hover { background: #565e64; }
+.btn-danger { background: #d9534f; }
+.btn-danger:hover { background: #b52b27; }
+.btn-warning { background: #e0a800; color: #000; }
+.btn-warning:hover { background: #b88a00; }
+.btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+/* Alerts */
+.alert { max-width: 700px; margin: 0 auto 16px; padding: 12px 16px; border-radius: 6px; font-size: 0.95rem; }
+.alert-success { background: #e6f6ea; border: 1px solid #8fd19e; color: #1d6b32; }
+.alert-error   { background: #fdeaea; border: 1px solid #f0a5a5; color: #a12626; }
+.alert-info    { background: #e8f3fd; border: 1px solid #9cc9ef; color: #1b5a8f; }
+
+/* Profile info + badges */
+.info-list { list-style: none; margin-bottom: 14px; font-size: 0.9rem; line-height: 1.9; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; color: #fff; }
+.badge-Admin { background: #8e44ad; }
+.badge-Organizer { background: #e67e22; }
+.badge-Participant { background: #2980b9; }
+.badge-active { background: #27ae60; }
+.badge-inactive { background: #c0392b; }
+.section-gap { margin-top: 26px; }
+
+/* ======================
+   Footer (sticks to bottom)
+====================== */
+footer { text-align: center; padding: 10px 0 16px; background: #f4f4f4; color: #555; font-size: 0.85rem; }
+footer hr { border: none; border-top: 1px solid #ddd; margin-bottom: 10px; }

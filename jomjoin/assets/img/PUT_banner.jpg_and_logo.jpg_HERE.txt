@@ -1,0 +1,1 @@
+Copy banner.jpg and logo.jpg (from your Lab 02) into this folder. Without them the site shows a blue gradient banner and hides the logo.

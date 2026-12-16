@@ -1,0 +1,58 @@
+/* Admin panel (Lab 05 style): sidebar + main content */
+.hero.admin-hero { margin-top: 0; height: 150px; }
+
+.admin-container { display: flex; flex: 1; min-height: 60vh; }
+
+.sidebar { width: 220px; background: #1f2a3c; flex-shrink: 0; }
+.sidebar a,
+.sidebar .submenu-toggle {
+    display: block; width: 100%; padding: 12px 16px; color: #fff; text-decoration: none;
+    background: none; border: none; text-align: left; font-size: 0.95rem; cursor: pointer;
+}
+.sidebar a:hover, .sidebar .submenu-toggle:hover { background: #2f3e57; }
+.sidebar a.active { background: #4a5568; }
+.sidebar .submenu { display: none; background: #2a374d; list-style: none; }
+.sidebar .submenu.show { display: block; }
+.sidebar .submenu a { padding-left: 30px; font-size: 0.9rem; }
+
+main.main-content { max-width: none; margin: 0; width: auto; flex: 1; padding: 24px; background: #f7f8fa; overflow-x: auto; }
+.main-content h2 { margin-bottom: 16px; text-align: center; }
+.main-content .alert { margin-left: 0; }
+
+/* Dashboard cards */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 26px; }
+.stat-card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 18px; text-align: center; }
+.stat-card .num { font-size: 2rem; font-weight: bold; color: #1e73d2; }
+.stat-card .lbl { font-size: 0.85rem; color: #666; }
+
+/* Toolbar (search/filter) */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.toolbar input, .toolbar select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+.toolbar input[type=text] { flex: 1; min-width: 180px; }
+
+/* Data table */
+.data-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.9rem; }
+.data-table th { background: #1e73d2; color: #fff; padding: 10px; text-align: left; }
+.data-table td { padding: 10px; border-bottom: 1px solid #e3e3e3; vertical-align: middle; }
+.data-table tr:hover td { background: #f1f6fc; }
+.inline-form { display: inline-block; margin: 2px 0; }
+.inline-form select { padding: 4px; border: 1px solid #ccc; border-radius: 4px; }
+.pagination { text-align: center; margin-top: 18px; }
+.pagination a, .pagination span {
+    display: inline-block; padding: 6px 12px; margin: 2px; border: 1px solid #ccc; border-radius: 4px;
+    text-decoration: none; background: #fff; color: #1e73d2;
+}
+.pagination span.current { background: #1e73d2; color: #fff; border-color: #1e73d2; }
+.note { font-size: 0.85rem; color: #777; margin-top: 10px; text-align: center; }
+
+@media (max-width: 768px) {
+    .admin-container { flex-direction: column; }
+    .sidebar { width: 100%; }
+    .data-table thead { display: none; }
+    .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+    .data-table tr { margin-bottom: 14px; border: 1px solid #ddd; background: #fff; }
+    .data-table td { border: none; border-bottom: 1px solid #eee; padding: 8px 10px 8px 45%; position: relative; text-align: left; }
+    .data-table td::before {
+        content: attr(data-label); position: absolute; left: 10px; width: 40%; font-weight: bold; color: #1e73d2;
+    }
+}
